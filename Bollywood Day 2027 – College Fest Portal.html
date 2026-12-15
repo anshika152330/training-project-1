@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bollywood Day 2027 – College Fest Portal</title>
+<meta name="claude:search" content="Event portal for Bollywood Day 2027, a three-day Bollywood-themed college festival. Browse events by day and category, register for events with a form, view the photo gallery and announcements, and contact the organisers. Responsive, mobile-friendly design with a live countdown.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{--bg:#fff1f7;--ink:#3a0f26;--mut:#7a4a60;--card:#fff;--line:#f3c6d9;--blue:#c2185b;--gold:#ffb81c;--onblue:#fff;--err:#b3261e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f0a17;--ink:#ffeaf3;--mut:#e0aac4;--card:#2d1223;--line:#5a2a45;--blue:#ff8fc0;--onblue:#1f0a17;--err:#ff8a80}}
+:root[data-theme="dark"]{--bg:#1f0a17;--ink:#ffeaf3;--mut:#e0aac4;--card:#2d1223;--line:#5a2a45;--blue:#ff8fc0;--onblue:#1f0a17;--err:#ff8a80}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Georgia,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 1.25rem}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:800 1.4rem "Bricolage Grotesque",sans-serif;text-decoration:none}
+nav ul{display:flex;gap:1.5rem;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-weight:600;padding:.4rem 0;border-bottom:3px solid transparent}
+nav a:hover,nav a.on{border-color:var(--gold)}
+#menu{display:none;background:none;border:2px solid var(--ink);color:var(--ink);border-radius:8px;padding:.4rem .7rem;font:600 .95rem Figtree,sans-serif;cursor:pointer}
+.hero{background:var(--blue);color:var(--onblue);padding:4rem 0 3.5rem;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:340px;height:340px;border-radius:50%;background:var(--gold);opacity:.95}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:clamp(3.4rem,13vw,9rem);font-weight:800;letter-spacing:-.03em}
+.hero p{max-width:34rem;font-size:1.15rem;margin:1rem 0 1.6rem}
+.count{display:flex;gap:.75rem;margin-bottom:1.8rem;flex-wrap:wrap}
+.count div{background:var(--bg);color:var(--ink);border-radius:10px;padding:.6rem 1rem;min-width:76px;text-align:center}
+.count b{display:block;font:800 2rem "Bricolage Grotesque",sans-serif;line-height:1}
+.count span{font-size:.8rem;color:var(--mut)}
+.btn{display:inline-block;background:var(--gold);color:#101a3d;font-weight:600;border:0;border-radius:999px;padding:.8rem 1.6rem;text-decoration:none;cursor:pointer;font-size:1rem;font-family:inherit}
+.btn.alt{background:transparent;border:2px solid currentColor;color:inherit;margin-left:.5rem}
+section{padding:3.5rem 0}
+section h2{font-size:clamp(2rem,6vw,3.2rem);margin-bottom:1.5rem}
+.news{display:grid;gap:.75rem}
+.news li{list-style:none;border-left:5px solid var(--gold);background:var(--card);padding:.8rem 1rem;border-radius:0 8px 8px 0}
+.news{padding:0;margin:0}
+.news time{font-weight:600;color:var(--mut);font-size:.9rem;display:block}
+.tools{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:.4rem 1rem;font:600 .95rem Figtree,sans-serif;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:8px;padding:.65rem .8rem}
+.tools input{max-width:260px;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+.ev{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.1rem;display:flex;flex-direction:column;gap:.4rem}
+.ev h3{font-size:1.35rem}
+.ev .meta{color:var(--mut);font-size:.92rem}
+.tag{align-self:flex-start;background:var(--gold);color:#101a3d;font-weight:600;font-size:.8rem;padding:.1rem .6rem;border-radius:999px}
+.ev .btn{margin-top:auto;align-self:flex-start;padding:.5rem 1.1rem;background:var(--blue);color:var(--onblue)}
+.empty{color:var(--mut);padding:1rem 0}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.6rem}
+.gal button{aspect-ratio:1;border:0;border-radius:10px;cursor:pointer;padding:0;overflow:hidden;position:relative}
+.gal button:nth-child(5n+1){grid-row:span 2;aspect-ratio:auto}
+.gal span{position:absolute;left:0;right:0;bottom:0;background:rgba(10,15,40,.72);color:#fff;font-size:.85rem;padding:.35rem .6rem;text-align:left}
+dialog{border:0;border-radius:14px;padding:0;max-width:min(560px,92vw);width:100%;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(5,8,25,.7)}
+dialog .pic{height:min(60vh,360px)}
+dialog p{margin:0;padding:1rem 1.2rem}
+dialog form{padding:0 1.2rem 1.2rem;text-align:right}
+form.f{display:grid;gap:1rem;max-width:620px}
+label{font-weight:600;display:block;margin-bottom:.25rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.err{color:var(--err);font-size:.88rem;min-height:1.2em;display:block}
+[aria-invalid="true"]{border-color:var(--err)}
+.ok{background:var(--card);border:2px solid var(--gold);border-radius:12px;padding:1rem 1.2rem;max-width:620px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+.contact p{margin:.2rem 0 1rem}
+footer{background:var(--blue);color:var(--onblue);padding:2rem 0;text-align:center}
+[hidden]{display:none!important}
+body{text-align:center}
+header .wrap{justify-content:center;gap:2.5rem}
+.hero p{margin-left:auto;margin-right:auto}
+.count,.tools{justify-content:center}
+.tools input{margin-left:0;max-width:340px}
+.news li{border-left:0;border-top:5px solid var(--gold);border-radius:8px}
+.ev{align-items:center}
+.ev .tag,.ev .btn{align-self:center}
+.gal span{text-align:center}
+dialog form{text-align:center}
+form.f,.ok{margin-left:auto;margin-right:auto}
+.contact form.f{margin:0 auto;width:100%}
+@media(max-width:760px){
+header .wrap{justify-content:space-between}
+#menu{display:block}
+nav{position:absolute;left:0;right:0;top:64px;background:var(--bg);border-bottom:1px solid var(--line);display:none}
+nav.open{display:block}
+nav ul{flex-direction:column;gap:0;padding:.5rem 1.25rem 1rem}
+nav a{display:block;padding:.7rem 0}
+.row,.contact{grid-template-columns:1fr}
+.tools input{max-width:none;margin-left:0}
+.hero::after{width:220px;height:220px;right:-80px;top:-80px}
+.btn.alt{margin:.6rem 0 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#home">Bollywood Day 2027</a>
+<button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><ul>
+<li><a href="#home">Home</a></li><li><a href="#events">Events</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#register">Register</a></li><li><a href="#contact">Contact</a></li>
+</ul></nav></div></header>
+
+<main>
+<section class="hero" id="home"><div class="wrap">
+<h1>Bollywood<br>Day 2027</h1>
+<p>Three days of music, dance, drama and design. Dress up as your favourite filmi character. 18–20 February 2027 on the main campus.</p>
+<div class="count" id="count" aria-live="off"><div><b id="cd">–</b><span>days</span></div><div><b id="ch">–</b><span>hours</span></div><div><b id="cm">–</b><span>minutes</span></div><div><b id="cs">–</b><span>seconds</span></div></div>
+<a class="btn" href="#register">Register now</a><a class="btn alt" href="#events">See all events</a>
+</div></section>
+
+<section id="news"><div class="wrap">
+<h2>Announcements</h2>
+<ul class="news" id="newsList"></ul>
+</div></section>
+
+<section id="events"><div class="wrap">
+<h2>Events and schedule</h2>
+<div class="tools" role="group" aria-label="Filter events">
+<button class="chip" data-f="day" data-v="all" aria-pressed="true">All days</button>
+<button class="chip" data-f="day" data-v="1" aria-pressed="false">Day 1 · 18 Feb</button>
+<button class="chip" data-f="day" data-v="2" aria-pressed="false">Day 2 · 19 Feb</button>
+<button class="chip" data-f="day" data-v="3" aria-pressed="false">Day 3 · 20 Feb</button>
+<input type="search" id="q" placeholder="Search events" aria-label="Search events">
+</div>
+<div class="tools" role="group" aria-label="Filter by category" id="cats"></div>
+<div class="grid" id="evGrid"></div>
+<p class="empty" id="none" hidden>No events match. Clear the search or pick another day or category.</p>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+<h2>Gallery</h2>
+<p style="color:var(--mut);margin-top:-.8rem">Moments from Bollywood Day 2026. Tap a photo to enlarge.</p>
+<div class="gal" id="gal"></div>
+</div></section>
+
+<section id="register"><div class="wrap">
+<h2>Register for an event</h2>
+<form class="f" id="regForm" novalidate>
+<div class="row">
+<div><label for="name">Full name</label><input id="name" required autocomplete="name"><span class="err"></span></div>
+<div><label for="email">College email</label><input id="email" type="email" required autocomplete="email"><span class="err"></span></div>
+</div>
+<div class="row">
+<div><label for="phone">Mobile number</label><input id="phone" type="tel" inputmode="numeric" required autocomplete="tel" placeholder="10 digits"><span class="err"></span></div>
+<div><label for="year">Year of study</label><select id="year" required><option value="">Choose year</option><option>1st year</option><option>2nd year</option><option>3rd year</option><option>4th year</option></select><span class="err"></span></div>
+</div>
+<div><label for="event">Event</label><select id="event" required></select><span class="err"></span></div>
+<div><label for="team">Team size</label><input id="team" type="number" min="1" max="8" value="1" required><span class="err"></span></div>
+<div><button class="btn" type="submit">Complete registration</button></div>
+</form>
+<div class="ok" id="okBox" role="status" hidden></div>
+</div></section>
+
+<section id="contact"><div class="wrap contact">
+<div>
+<h2>Contact</h2>
+<p><b>Festival desk</b><br>Student Activity Centre, Main Campus</p>
+<p><b>Email</b><br><a href="mailto:bollywoodday@college.example">bollywoodday@college.example</a></p>
+<p><b>Phone</b><br>+91 98765 43210 (10 am – 5 pm)</p>
+</div>
+<form class="f" id="msgForm" novalidate>
+<div><label for="mn">Your name</label><input id="mn" required><span class="err"></span></div>
+<div><label for="me">Email</label><input id="me" type="email" required><span class="err"></span></div>
+<div><label for="mm">Message</label><textarea id="mm" rows="4" required></textarea><span class="err"></span></div>
+<div><button class="btn" type="submit" style="background:var(--blue);color:var(--onblue)">Send message</button></div>
+<p id="msgOk" role="status" hidden style="margin:0;font-weight:600">Message sent. We reply within two working days.</p>
+</form>
+</div></section>
+</main>
+
+<footer><div class="wrap">Bollywood Day 2027 · Organised by the Student Council</div></footer>
+
+<dialog id="dlg"><div class="pic" id="dpic"></div><p id="dcap"></p><form method="dialog"><button class="btn" style="background:var(--blue);color:var(--onblue)">Close</button></form></dialog>
+
+<script>
+(function(){
+var EVENTS=[
+{n:"Filmi Antakshari",c:"Music",d:1,t:"10:00 am",v:"Open Air Theatre",x:"Teams battle it out with Bollywood songs."},
+{n:"Hackathon 24",c:"Tech",d:1,t:"11:00 am",v:"Computer Lab 2",x:"Build a working prototype in 24 hours."},
+{n:"Nukkad Natak",c:"Drama",d:1,t:"2:00 pm",v:"Main Quadrangle",x:"Ten minutes, one social theme."},
+{n:"Bollywood Day Ramp Walk",c:"Fashion",d:2,t:"10:00 am",v:"Auditorium",x:"Walk the ramp as your favourite film character."},
+{n:"Filmy Poster Design",c:"Art",d:2,t:"11:30 am",v:"Design Studio",x:"Design a retro Bollywood movie poster."},
+{n:"Robo Race",c:"Tech",d:2,t:"12:30 pm",v:"Workshop Hall",x:"Line-following bots on a timed track."},
+{n:"Bollywood Singing",c:"Music",d:2,t:"3:00 pm",v:"Auditorium",x:"Two rounds: classic hits and new releases."},
+{n:"Bollywood Quiz Night",c:"Literary",d:2,t:"6:00 pm",v:"Seminar Hall",x:"Teams of three, six rounds of film trivia."},
+{n:"Dialogue Baazi",c:"Drama",d:3,t:"10:00 am",v:"Auditorium",x:"Perform an iconic filmi dialogue in your own style."},
+{n:"Capture the Campus",c:"Art",d:3,t:"11:30 am",v:"Whole campus",x:"Photo walk with a surprise theme."},
+{n:"Bollywood Dance Finale",c:"Music",d:3,t:"5:00 pm",v:"Open Air Theatre",x:"Group and solo finals on Bollywood beats."}];
+var NEWS=[
+{d:"15 Dec 2026",t:"Registrations are open for all events. Early entries close on 31 January."},
+{d:"12 Dec 2026",t:"Dress code for the fest: come dressed as your favourite film character."},
+{d:"8 Dec 2026",t:"Volunteer sign-ups are open at the Student Activity Centre."}];
+var CAPS=["Opening night","Battle of Bands","Hackathon floor","Street play","Poster wall","Robo race","Prize ceremony","Campus lights","Dance finale","Quiz night"];
+var HUES=[[330,70],[44,100],[345,75],[300,55],[20,85],[320,65],[355,70],[280,50],[335,80],[40,95]];
+var day="all",cat="All",term="";
+function $(s){return document.querySelector(s)}
+function store(k,v){try{var a=JSON.parse(localStorage.getItem(k)||"[]");a.push(v);localStorage.setItem(k,JSON.stringify(a))}catch(e){}}
+
+// announcements
+var nl=$("#newsList");
+NEWS.forEach(function(n){var li=document.createElement("li");var t=document.createElement("time");t.textContent=n.d;li.appendChild(t);li.appendChild(document.createTextNode(n.t));nl.appendChild(li)});
+
+// countdown
+var target=new Date("2027-02-18T09:00:00+05:30").getTime();
+function tick(){var s=Math.max(0,Math.floor((target-Date.now())/1000));
+$("#cd").textContent=Math.floor(s/86400);$("#ch").textContent=Math.floor(s%86400/3600);
+$("#cm").textContent=Math.floor(s%3600/60);$("#cs").textContent=s%60}
+tick();setInterval(tick,1000);
+
+// category chips and register select
+var cats=["All"].concat(EVENTS.map(function(e){return e.c}).filter(function(c,i,a){return a.indexOf(c)===i}));
+var cw=$("#cats");
+cats.forEach(function(c){var b=document.createElement("button");b.className="chip";b.dataset.f="cat";b.dataset.v=c;b.setAttribute("aria-pressed",c==="All");b.textContent=c==="All"?"All categories":c;cw.appendChild(b)});
+var sel=$("#event");sel.innerHTML='<option value="">Choose an event</option>';
+EVENTS.forEach(function(e){var o=document.createElement("option");o.value=e.n;o.textContent=e.n+" (Day "+e.d+")";sel.appendChild(o)});
+
+// event list
+function render(){var g=$("#evGrid");g.innerHTML="";var n=0;
+EVENTS.forEach(function(e){
+if(day!=="all"&&String(e.d)!==day)return;
+if(cat!=="All"&&e.c!==cat)return;
+if(term&&(e.n+" "+e.c+" "+e.x).toLowerCase().indexOf(term)<0)return;
+n++;var a=document.createElement("article");a.className="ev";
+var tg=document.createElement("span");tg.className="tag";tg.textContent=e.c;
+var h=document.createElement("h3");h.textContent=e.n;
+var m=document.createElement("div");m.className="meta";m.textContent="Day "+e.d+", "+(17+e.d)+" Feb · "+e.t+" · "+e.v;
+var p=document.createElement("p");p.style.margin="0";p.textContent=e.x;
+var b=document.createElement("a");b.className="btn";b.href="#register";b.textContent="Register for "+e.n;
+b.addEventListener("click",function(){sel.value=e.n});
+[tg,h,m,p,b].forEach(function(x){a.appendChild(x)});g.appendChild(a)});
+$("#none").hidden=n>0}
+render();
+document.addEventListener("click",function(ev){var b=ev.target.closest(".chip");if(!b)return;
+var f=b.dataset.f;document.querySelectorAll('.chip[data-f="'+f+'"]').forEach(function(c){c.setAttribute("aria-pressed",c===b)});
+if(f==="day")day=b.dataset.v;else cat=b.dataset.v;render()});
+$("#q").addEventListener("input",function(e){term=e.target.value.trim().toLowerCase();render()});
+
+// gallery
+var gal=$("#gal"),dlg=$("#dlg");
+function art(i){var h=HUES[i];return "linear-gradient(135deg,hsl("+h[0]+","+h[1]+"%,42%),hsl("+((h[0]+50)%360)+","+h[1]+"%,62%))"}
+CAPS.forEach(function(c,i){var b=document.createElement("button");b.style.background=art(i);b.setAttribute("aria-label","Open photo: "+c);
+var s=document.createElement("span");s.textContent=c;b.appendChild(s);
+b.addEventListener("click",function(){$("#dpic").style.background=art(i);$("#dcap").textContent=c+" · Bollywood Day 2026";if(dlg.showModal)dlg.showModal()});
+gal.appendChild(b)});
+
+// menu
+var menu=$("#menu"),nav=$("#nav");
+menu.addEventListener("click",function(){var o=nav.classList.toggle("open");menu.setAttribute("aria-expanded",o)});
+nav.addEventListener("click",function(e){if(e.target.tagName==="A"){nav.classList.remove("open");menu.setAttribute("aria-expanded","false")}});
+
+// active nav link
+var links=document.querySelectorAll("nav a");
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){links.forEach(function(l){l.classList.toggle("on",l.getAttribute("href")==="#"+en.target.id)})}})},{rootMargin:"-40% 0px -55% 0px"});
+["home","events","gallery","register","contact"].forEach(function(id){io.observe(document.getElementById(id))})}
+
+// validation
+function setErr(el,msg){var s=el.parentNode.querySelector(".err");s.textContent=msg;el.setAttribute("aria-invalid",msg?"true":"false");return !msg}
+function check(el){var v=el.value.trim(),m="";
+if(!v)m="Enter "+(el.labels&&el.labels[0]?el.labels[0].textContent.toLowerCase():"a value")+".";
+else if(el.type==="email"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))m="Enter a valid email address, like name@college.edu.";
+else if(el.type==="tel"&&!/^\d{10}$/.test(v))m="Enter a 10-digit mobile number.";
+else if(el.type==="number"&&(+v<1||+v>8))m="Team size must be between 1 and 8.";
+return setErr(el,m)}
+function wire(form,done){var fs=form.querySelectorAll("input,select,textarea");
+fs.forEach(function(f){f.addEventListener("blur",function(){check(f)})});
+form.addEventListener("submit",function(e){e.preventDefault();var ok=true;
+fs.forEach(function(f){if(!check(f))ok=false});
+if(!ok){form.querySelector('[aria-invalid="true"]').focus();return}
+done(form);form.reset()})}
+wire($("#regForm"),function(){
+var r={name:$("#name").value.trim(),event:sel.value,team:$("#team").value,at:Date.now()};store("spandan-regs",r);
+var ok=$("#okBox");ok.textContent="";var b=document.createElement("b");b.textContent="You're registered, "+r.name.split(" ")[0]+".";
+ok.appendChild(b);ok.appendChild(document.createTextNode(" We saved your entry for "+r.event+". A confirmation will be sent to your college email."));
+ok.hidden=false;ok.scrollIntoView({block:"center"})});
+wire($("#msgForm"),function(){store("spandan-msgs",{at:Date.now()});$("#msgOk").hidden=false});
+})();
+</script>
+</body>
+</html>
